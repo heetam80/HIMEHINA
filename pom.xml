@@ -76,6 +76,12 @@
             <version>4.0.1</version>
             <scope>test</scope>
         </dependency>
+        <!-- PostgreSQL接続用 -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
     </dependencies>
 
     <build>
