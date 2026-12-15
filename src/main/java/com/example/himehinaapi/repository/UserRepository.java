@@ -6,14 +6,18 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public class UserRepository {
-    public final UserMapper userMapper;
+
+    private final UserMapper userMapper;
 
     public UserRepository(UserMapper userMapper) {
         this.userMapper = userMapper;
     }
 
-    public User selectUserByUser_name(String user_name) {
-        return userMapper.selectUserByUser_name(user_name);
+    public User selectUserByUsername(String username) {
+        return userMapper.selectUserByUsername(username);
+    }
+
+    public void insertUser(String username, String password) {
+        userMapper.insertUser(username, password);
     }
 }
-

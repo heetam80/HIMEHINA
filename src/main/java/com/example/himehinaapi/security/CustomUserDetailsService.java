@@ -1,3 +1,4 @@
+
 package com.example.himehinaapi.security;
 
 import com.example.himehinaapi.dto.User;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
+
     private final UserRepository userRepository;
 
     public CustomUserDetailsService(UserRepository userRepository) {
@@ -16,14 +18,16 @@ public class CustomUserDetailsService implements UserDetailsService {
     }
 
     @Override
-    public UserDetails loadUserByUsername(String user_name) throws UsernameNotFoundException {
-        User user = userRepository.selectUserByUser_name(user_name);
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
+        // ユーザー名からユーザー情報を取得
+        User user = userRepository.selectUserByUsername(username);
+
+        // ユーザーが存在しない場合
         if (user == null) {
-            throw new UsernameNotFoundException(user_name);
+            throw new UsernameNotFoundException(username);
         }
 
         return new CustomUserDetails(user);
     }
-
 }
